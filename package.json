@@ -1,0 +1,23 @@
+{
+  "name": "flappybird",
+  "version": "1.0.0",
+  "description": "jeu enfant au rsma",
+  "keywords": [
+    "flappyBird"
+  ],
+  "license": "ISC",
+  "author": "Madi-Soilihi Bounou Ben",
+  "type": "commonjs",
+  "main": "serveur.js",
+  "scripts": {
+    "start": "node serveur.js",
+    "dev": "node serveur.js",
+    "test": "node --check app.js && node --check serveur.js && node --check public/js/flappyBird.js"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^5.2.1",
+    "express-myconnection": "^1.0.4",
+    "mysql2": "^3.22.3"
+  }
+}

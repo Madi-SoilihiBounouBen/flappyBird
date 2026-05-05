@@ -1,0 +1,167 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Press Start 2P', cursive;
+  user-select: none;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.container {
+  margin: 0 auto;
+  max-width: 1200px;
+}
+
+h1 {
+  background: url("https://i.ibb.co/Q9yv5Jk/flappy-bird-set.png") 0% 340px;
+  padding: 1.2rem 0;
+  margin: 0 0 20px 0;
+  height: 80px;
+}
+
+.main-layout {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* LEADERBOARD À GAUCHE */
+.leaderboard {
+  background: #FFD700;
+  border: 4px solid #333;
+  padding: 20px;
+  width: 300px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.leaderboard h2 {
+  margin: 0 0 15px 0;
+  font-size: 16px;
+  color: #333;
+}
+
+.leaderboard-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.leaderboard-entry {
+  display: grid;
+  grid-template-columns: 40px 1fr 60px;
+  gap: 8px;
+  padding: 12px;
+  background: white;
+  border: 2px solid #333;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.leaderboard-entry.rank-1 {
+  background: linear-gradient(135deg, #FFD700, #FFA500);
+  border: 3px solid #FF6B00;
+}
+
+.leaderboard-entry.rank-2 {
+  background: linear-gradient(135deg, #C0C0C0, #A9A9A9);
+}
+
+.leaderboard-entry.rank-3 {
+  background: linear-gradient(135deg, #CD7F32, #8B4513);
+  color: white;
+}
+
+.rank { text-align: center; }
+.name { text-align: left; }
+.score { text-align: right; }
+
+.no-scores {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 15px;
+  color: #999;
+  font-size: 9px;
+}
+
+/* JEU À DROITE */
+.game-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+#canvas {
+  border: 4px solid #333;
+  background: #87ceeb;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.score {
+  background: #5EE270;
+  padding: 12px 20px;
+  border: 3px solid #333;
+  font-size: 13px;
+  color: #333;
+  font-weight: bold;
+  min-width: 200px;
+}
+
+/* MODAL */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: #FFD700;
+  padding: 30px;
+  border: 4px solid #333;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+  min-width: 300px;
+}
+
+.modal-content h2 { margin: 0 0 15px 0; font-size: 18px; color: #333; }
+.modal-content p { margin: 0 0 20px 0; font-size: 12px; color: #333; }
+
+.name-input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 20px;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 11px;
+  border: 3px solid #333;
+  text-align: center;
+}
+
+.submit-btn {
+  padding: 15px 30px;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 11px;
+  background: #667eea;
+  color: white;
+  border: 3px solid #333;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.submit-btn:hover { background: #764ba2; }
+
+@media (max-width: 900px) {
+  .main-layout { flex-direction: column; }
+  .leaderboard { width: 100%; max-width: 400px; }
+}

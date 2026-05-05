@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= pageTitle %></title>
+  <link rel="stylesheet" href="/css/flappyBird.css">
+</head>
+<body>
+  <div class="container">
+    <h1></h1>
+    
+    <div class="main-layout">
+      <!-- LEADERBOARD À GAUCHE -->
+      <div id="leaderboard" class="leaderboard">
+        <h2>🏆 TOP 3</h2>
+        <div class="leaderboard-list">
+          <% if (leaderboard && leaderboard.length > 0) { %>
+            <% leaderboard.forEach((entry, index) => { %>
+              <div class="leaderboard-entry rank-<%= index + 1 %>">
+                <span class="rank">#<%= index + 1 %></span>
+                <span class="name"><%= entry.name %></span>
+                <span class="score"><%= entry.score %></span>
+              </div>
+            <% }); %>
+          <% } else { %>
+            <p class="no-scores">Aucun score pour le moment</p>
+          <% } %>
+        </div>
+      </div>
+
+      <!-- JEU À DROITE -->
+      <div class="game-section">
+        <canvas id="canvas" width="431" height="600"></canvas>
+        <div id="currentScore" class="score">Current : 0</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL POUR ENTRER LE NOM -->
+  <div id="nameModal" class="modal">
+    <div class="modal-content">
+      <h2>🎉 TOP 3!</h2>
+      <p>Entre ton nom:</p>
+      <input type="text" id="playerName" class="name-input" placeholder="Ton nom" maxlength="20">
+      <button id="submitName" class="submit-btn">Enregistrer</button>
+    </div>
+  </div>
+
+  <script src="/js/flappyBird.js"></script>
+</body>
+</html>
